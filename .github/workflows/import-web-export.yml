@@ -19,19 +19,20 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl -fsSL --retry 5 --retry-delay 5 -o index.html https://temp.sh/amzzs/index.html
-          curl -fsSL --retry 5 --retry-delay 5 -o index.js https://temp.sh/wIvjZ/index.js
-          curl -fsSL --retry 5 --retry-delay 5 -o index.pck https://temp.sh/lIiSK/index.pck
-          curl -fsSL --retry 5 --retry-delay 5 -o index.wasm https://temp.sh/dIXjV/index.wasm
-          curl -fsSL --retry 5 --retry-delay 5 -o index.audio.worklet.js https://temp.sh/KmFmE/index.audio.worklet.js
-          curl -fsSL --retry 5 --retry-delay 5 -o index.audio.position.worklet.js https://temp.sh/XClwm/index.audio.position.worklet.js
-          curl -fsSL --retry 5 --retry-delay 5 -o index.icon.png https://temp.sh/Yeakn/index.icon.png
-          curl -fsSL --retry 5 --retry-delay 5 -o index.apple-touch-icon.png https://temp.sh/yFQbc/index.apple-touch-icon.png
-          curl -fsSL --retry 5 --retry-delay 5 -o index.png https://temp.sh/KSszW/index.png
-          curl -fsSL --retry 5 --retry-delay 5 -o report-client.js https://temp.sh/ZKvWF/report-client.js
-          curl -fsSL --retry 5 --retry-delay 5 -o report-overlay.js https://temp.sh/AUrCt/report-overlay.js
-          curl -fsSL --retry 5 --retry-delay 5 -o COMMIT.txt https://temp.sh/EHuYM/COMMIT.txt
-          curl -fsSL --retry 5 --retry-delay 5 -o README.md https://temp.sh/qsfjL/README.md
+          dl() { curl -fsSL --retry 5 --retry-delay 5 -X POST -o "$1" "$2"; }
+          dl index.html https://temp.sh/amzzs/index.html
+          dl index.js https://temp.sh/wIvjZ/index.js
+          dl index.pck https://temp.sh/lIiSK/index.pck
+          dl index.wasm https://temp.sh/dIXjV/index.wasm
+          dl index.audio.worklet.js https://temp.sh/KmFmE/index.audio.worklet.js
+          dl index.audio.position.worklet.js https://temp.sh/XClwm/index.audio.position.worklet.js
+          dl index.icon.png https://temp.sh/Yeakn/index.icon.png
+          dl index.apple-touch-icon.png https://temp.sh/yFQbc/index.apple-touch-icon.png
+          dl index.png https://temp.sh/KSszW/index.png
+          dl report-client.js https://temp.sh/ZKvWF/report-client.js
+          dl report-overlay.js https://temp.sh/AUrCt/report-overlay.js
+          dl COMMIT.txt https://temp.sh/EHuYM/COMMIT.txt
+          dl README.md https://temp.sh/qsfjL/README.md
           touch .nojekyll
           sha256sum -c <<'EOF'
           977152fcc9d9c941185bca3d5e25c6c3ddf72016a6318e38697a9bfccb6d85eb  index.html
