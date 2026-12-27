@@ -1,0 +1,14 @@
+One Hammer Empire - fresh Godot web export
+
+Source repository: jguysick/ACS-Workbench
+Source branch: develop
+Source commit: af23da7f0b59539e9bb16a8810a6b5db7ea3c0f8
+Source tree: b4bea2422145225673a5a6143d7cd9306d5b07aa
+Built at: 2026-12-24T08:43Z
+
+Build:
+- Godot 4.7.2-stable (official ed1daf0bf), command:
+  Godot_v4.7.2-stable_linux.x86_64 --headless --path godot --export-pack "Web" artifacts/ohe-godot-web-20261224/index.pck
+- index.pck SHA-256: c7c35db93d50fc9c9612b5658a317da3a28a3598ce091d56fa346cdb97240b50
+- The Godot 4.7.2 web export template package is not installed here. The matching Godot 4.7.2 web shell files (index.html, index.js, index.wasm, audio worklets and icons) were copied from artifacts/ohe-godot-hands-20261214 and index.html was updated with the new index.pck size (51612492 bytes). The game code, art and assets inside index.pck come fresh from the source commit above.
+- This export includes the 20 painted ohe-yard-painted animals from the same tree as Android version 1.2-godot (code 12).
